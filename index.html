@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115年台語羅馬字研習營報名表</title>
+    <!-- Google Fonts: Noto Sans TC for Traditional Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        morandi: {
+                            bg: '#F5F5F3',       // 燕麥底色
+                            primary: '#6B7F82',  // 霧霾藍綠 (主色)
+                            secondary: '#8F8681',// 暖灰 (次要文字/邊框)
+                            accent: '#BCAAA4',   // 藕粉/乾燥玫瑰 (按鈕/強調)
+                            accentHover: '#A1887F', // 按鈕深色
+                            dark: '#4A4A4A',     // 深灰文字
+                            light: '#FFFFFF',    // 白卡片
+                            input: '#E0E0E0',    // 輸入框底色
+                            success: '#819E8F',  // 成功綠
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #F5F5F3;
+            color: #4A4A4A;
+        }
+        /* Custom Scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BCAAA4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8F8681;
+        }
+        
+        /* Subtle transition for inputs */
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6B7F82;
+            box-shadow: 0 0 0 3px rgba(107, 127, 130, 0.2);
+        }
+
+        .checkbox-wrapper input:checked + div {
+            background-color: #6B7F82;
+            border-color: #6B7F82;
+        }
+        .checkbox-wrapper input:checked + div svg {
+            display: block;
+        }
+        
+        .radio-wrapper input:checked + div {
+            border-color: #6B7F82;
+        }
+        .radio-wrapper input:checked + div::after {
+            transform: scale(1);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+            display: none; /* Hidden by default */
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-morandi-bg min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-morandi-primary text-white py-8 px-4 shadow-md relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-10"></div>
+        <div class="absolute bottom-0 left-0 -ml-10 -mb-10 w-40 h-40 rounded-full bg-morandi-accent opacity-20"></div>
+        
+        <div class="max-w-3xl mx-auto relative z-10 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wide mb-2">115年台語羅馬字研習營</h1>
+            <p class="text-morandi-bg opacity-90 text-sm md:text-base font-light">院內同仁報名表 | 提升醫療服務品質</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 -mt-6 relative z-20">
+        
+        <!-- Info Card -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-6 border-t-4 border-morandi-accent">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Left: Purpose -->
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold text-morandi-primary mb-4 flex items-center">
+                        <i class="fas fa-bullseye mr-2"></i> 活動宗旨
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed text-sm md:text-base">
+                        鼓勵全院員工精進台語力，提升醫療服務品質。目標讓初學者熟悉台灣傳統羅馬字「白話字」的拚字規則。
+                    </p>
+                </div>
+                <!-- Right: Key Details -->
+                <div class="flex-1 bg-morandi-bg rounded-lg p-4 text-sm text-gray-700 space-y-3">
+                    <div class="flex items-start">
+                        <i class="far fa-calendar-alt w-6 text-morandi-primary mt-1"></i>
+                        <div>
+                            <span class="font-bold block text-gray-800">時間</span>
+                            115年 1/10 與 1/17 (週六)<br>
+                            08:00 - 12:00 (共8小時)
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-map-marker-alt w-6 text-morandi-primary mt-1"></i>
+                        <div>
+                            <span class="font-bold block text-gray-800">地點</span>
+                            552 會議室
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Section -->
+        <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-6">
+            <h2 class="text-xl font-bold text-morandi-primary mb-6 flex items-center">
+                <i class="fas fa-chalkboard-teacher mr-2"></i> 課程場次 <span class="ml-2 text-xs bg-morandi-accent text-white px-2 py-1 rounded-full">兩場皆必修</span>
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- Session 1 -->
+                <div class="border-l-4 border-morandi-primary pl-4 py-1 hover:bg-gray-50 transition duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-1">
+                        <span class="font-bold text-lg text-gray-800">1月10日 (六)</span>
+                        <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i>08:00–12:00</span>
+                    </div>
+                    <h3 class="text-morandi-secondary font-medium mb-1">母音/子音/聲調與拚字規則</h3>
+                    <p class="text-xs text-gray-500">講師：陳金花 (成大台文系兼任助理教授)</p>
+                </div>
+
+                <!-- Session 2 -->
+                <div class="border-l-4 border-morandi-accent pl-4 py-1 hover:bg-gray-50 transition duration-300">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-1">
+                        <span class="font-bold text-lg text-gray-800">1月17日 (六)</span>
+                        <span class="text-sm text-gray-500"><i class="far fa-clock mr-1"></i>08:00–12:00</span>
+                    </div>
+                    <h3 class="text-morandi-secondary font-medium mb-1">白話字簡史／拼字練習／成果檢測／Q&A</h3>
+                    <p class="text-xs text-gray-500">講師：蔣為文 (成大台文系教授)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <form id="registrationForm" class="space-y-6">
+            
+            <!-- Part 1: Basic Info -->
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-xl font-bold text-morandi-primary mb-6 pb-2 border-b border-gray-100">
+                    一、基本資料 <span class="text-sm font-normal text-morandi-accent ml-1">* 為必填</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Name -->
+                    <div class="col-span-1">
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名 <span class="text-red-400">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition focus:bg-white">
+                    </div>
+
+                    <!-- ID -->
+                    <div class="col-span-1">
+                        <label for="idNumber" class="block text-sm font-medium text-gray-700 mb-1">人事號 <span class="text-red-400">*</span></label>
+                        <input type="text" id="idNumber" name="idNumber" placeholder="如：A12345" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition focus:bg-white">
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1">單位／科別 <span class="text-red-400">*</span></label>
+                        <input type="text" id="department" name="department" placeholder="例：內科部 加護病房" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition focus:bg-white">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email <span class="text-red-400">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="將用於通知課程資訊" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition focus:bg-white">
+                    </div>
+
+                    <!-- Contact (Group) -->
+                    <div class="col-span-1 md:col-span-2 bg-morandi-bg/50 p-4 rounded-lg border border-gray-200">
+                        <label class="block text-sm font-medium text-gray-700 mb-3">聯絡電話 <span class="text-red-400 text-xs">(分機/手機 擇一必填)</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <span class="text-xs text-gray-500 mb-1 block">分機</span>
+                                <input type="text" id="phoneExt" name="phoneExt" class="contact-group w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition">
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-500 mb-1 block">手機</span>
+                                <input type="text" id="phoneMobile" name="phoneMobile" class="contact-group w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-gray-700 transition">
+                            </div>
+                        </div>
+                        <p id="contactError" class="text-red-400 text-xs mt-2 hidden"><i class="fas fa-exclamation-circle"></i> 請至少填寫一種聯絡方式</p>
+                    </div>
+
+                    <!-- Job Title -->
+                    <div class="col-span-1 md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-3">職稱 <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="jobTitle" value="醫師" required class="sr-only peer">
+                                <div class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center peer-checked:bg-white peer-checked:border-morandi-primary peer-checked:text-morandi-primary transition relative">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">醫師</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="jobTitle" value="醫護人員" class="sr-only peer">
+                                <div class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center peer-checked:bg-white peer-checked:border-morandi-primary peer-checked:text-morandi-primary transition">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">醫護人員 (含護理師等)</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="jobTitle" value="醫技人員" class="sr-only peer">
+                                <div class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center peer-checked:bg-white peer-checked:border-morandi-primary peer-checked:text-morandi-primary transition">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">醫技人員 (含藥/檢/放/復健等)</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="jobTitle" value="行政人員" class="sr-only peer">
+                                <div class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center peer-checked:bg-white peer-checked:border-morandi-primary peer-checked:text-morandi-primary transition">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">行政人員</span>
+                                </div>
+                            </label>
+                            
+                            <!-- Fixed "Other" Job Title Structure -->
+                            <div class="col-span-1 sm:col-span-2 mt-2 flex items-center space-x-2 bg-gray-50/50 p-2 rounded-lg border border-transparent hover:border-gray-200 transition">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="jobTitle" value="其他" class="text-morandi-primary focus:ring-morandi-primary border-gray-300 w-4 h-4">
+                                    <span class="text-sm text-gray-700 font-medium">其他：</span>
+                                </label>
+                                <input type="text" name="jobTitleOther" class="flex-1 bg-transparent border-b border-gray-300 focus:border-morandi-primary px-2 py-1 text-sm outline-none transition" placeholder="請填寫" onfocus="document.querySelector('input[name=jobTitle][value=其他]').checked = true">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2: Course & Level -->
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <h2 class="text-xl font-bold text-morandi-primary mb-6 pb-2 border-b border-gray-100">
+                    二、課程與程度確認
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Attendance Confirmation (Fixed Validation) -->
+                    <div class="p-4 bg-yellow-50 border border-yellow-100 rounded-lg">
+                        <label class="checkbox-wrapper cursor-pointer flex items-start w-full">
+                            <input type="checkbox" name="attendanceConfirm" class="sr-only peer">
+                            <div class="w-5 h-5 min-w-[1.25rem] border-2 border-gray-300 rounded bg-white flex items-center justify-center mr-3 mt-0.5 peer-checked:border-morandi-primary peer-checked:bg-morandi-primary transition">
+                                <svg class="w-3 h-3 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-sm text-gray-800 font-medium">我確認 1/10 (六) 及 1/17 (六) 兩場課程皆可全程參加 (共 8 小時)。 <span class="text-red-400">*</span></span>
+                        </label>
+                        <p id="attendanceError" class="text-red-400 text-xs mt-2 hidden"><i class="fas fa-exclamation-circle"></i> 請確認您能全程參加才能報名</p>
+                    </div>
+
+                    <!-- Language Level -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">台語程度 (供講師參考) <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Options -->
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="level" value="完全初學者" required class="sr-only peer">
+                                <div class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 peer-checked:border-morandi-primary peer-checked:bg-blue-50/30 peer-checked:text-morandi-primary transition flex items-center">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">完全初學者（從零開始）</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="level" value="聽懂但不太會講" class="sr-only peer">
+                                <div class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 peer-checked:border-morandi-primary peer-checked:bg-blue-50/30 peer-checked:text-morandi-primary transition flex items-center">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">聽懂但不太會講</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="level" value="會講但不太會寫" class="sr-only peer">
+                                <div class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 peer-checked:border-morandi-primary peer-checked:bg-blue-50/30 peer-checked:text-morandi-primary transition flex items-center">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">會講但不太會寫（不熟悉羅馬字）</span>
+                                </div>
+                            </label>
+                            <label class="radio-wrapper cursor-pointer w-full block">
+                                <input type="radio" name="level" value="會講也會寫" class="sr-only peer">
+                                <div class="w-full p-3 border border-gray-200 rounded-lg hover:bg-gray-50 peer-checked:border-morandi-primary peer-checked:bg-blue-50/30 peer-checked:text-morandi-primary transition flex items-center">
+                                    <div class="w-4 h-4 rounded-full border border-gray-400 mr-3 flex items-center justify-center after:content-[''] after:w-2 after:h-2 after:bg-morandi-primary after:rounded-full after:scale-0 after:transition-transform peer-checked:border-morandi-primary peer-checked:after:scale-100"></div>
+                                    <span class="text-sm">會講也會寫（有羅馬字基礎）</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Motivation -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">參加動機 (可複選，至少擇一) <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="motivationGroup">
+                            <label class="checkbox-wrapper cursor-pointer flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition w-full">
+                                <input type="checkbox" name="motivation" value="提升口語" class="sr-only peer">
+                                <div class="w-5 h-5 min-w-[1.25rem] border-2 border-gray-300 rounded bg-white flex items-center justify-center mr-3 peer-checked:border-morandi-primary peer-checked:bg-morandi-primary transition">
+                                    <svg class="w-3 h-3 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <span class="text-sm text-gray-700">提升台語口語能力</span>
+                            </label>
+                            
+                            <label class="checkbox-wrapper cursor-pointer flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition w-full">
+                                <input type="checkbox" name="motivation" value="學習書寫" class="sr-only peer">
+                                <div class="w-5 h-5 min-w-[1.25rem] border-2 border-gray-300 rounded bg-white flex items-center justify-center mr-3 peer-checked:border-morandi-primary peer-checked:bg-morandi-primary transition">
+                                    <svg class="w-3 h-3 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <span class="text-sm text-gray-700">學習台語書寫（羅馬字）</span>
+                            </label>
+
+                            <label class="checkbox-wrapper cursor-pointer flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition w-full">
+                                <input type="checkbox" name="motivation" value="服務品質" class="sr-only peer">
+                                <div class="w-5 h-5 min-w-[1.25rem] border-2 border-gray-300 rounded bg-white flex items-center justify-center mr-3 peer-checked:border-morandi-primary peer-checked:bg-morandi-primary transition">
+                                    <svg class="w-3 h-3 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <span class="text-sm text-gray-700">提升對台語病患的服務品質</span>
+                            </label>
+
+                            <label class="checkbox-wrapper cursor-pointer flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition w-full">
+                                <input type="checkbox" name="motivation" value="認識文化" class="sr-only peer">
+                                <div class="w-5 h-5 min-w-[1.25rem] border-2 border-gray-300 rounded bg-white flex items-center justify-center mr-3 peer-checked:border-morandi-primary peer-checked:bg-morandi-primary transition">
+                                    <svg class="w-3 h-3 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <span class="text-sm text-gray-700">認識更多台語文化</span>
+                            </label>
+                            
+                            <!-- Fixed "Other" Motivation Structure -->
+                            <div class="col-span-1 md:col-span-2 mt-1 flex items-center space-x-2 bg-gray-50/50 p-2 rounded-lg border border-transparent hover:border-gray-200 transition">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="motivation" value="其他" class="text-morandi-primary rounded border-gray-300 focus:ring-morandi-primary w-4 h-4">
+                                    <span class="text-sm text-gray-700 font-medium">其他：</span>
+                                </label>
+                                <input type="text" name="motivationOther" class="flex-1 bg-transparent border-b border-gray-300 focus:border-morandi-primary px-2 py-1 text-sm outline-none transition" placeholder="請填寫" onfocus="document.querySelector('input[name=motivation][value=其他]').checked = true">
+                            </div>
+                        </div>
+                        <p id="motivationError" class="text-red-400 text-xs mt-2 hidden"><i class="fas fa-exclamation-circle"></i> 請至少選擇一項參加動機</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Action -->
+            <div class="flex justify-center pt-4">
+                <button type="submit" id="submitBtn" class="bg-morandi-accent hover:bg-morandi-accentHover text-white font-bold py-3 px-12 rounded-full shadow-md transform transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-morandi-accent/50 text-lg flex items-center gap-2">
+                    <span class="spinner" id="btnSpinner"></span>
+                    <span id="btnText">提交報名</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-500 text-sm pb-8">
+            <div class="bg-white/50 inline-block px-6 py-4 rounded-xl backdrop-blur-sm border border-gray-200">
+                <p class="mb-1 font-bold text-morandi-secondary">主辦單位：教學部</p>
+                <p>聯絡人：林淑雅 (分機 57438；信箱 mh90022@mail.chimei.org.tw)</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-gray-800 bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full text-center transform transition-all scale-100">
+            <div class="w-16 h-16 bg-morandi-success/20 text-morandi-success rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">報名成功！</h3>
+            <p class="text-gray-600 mb-6">您的資料已送出，感謝您的報名。</p>
+            <button onclick="closeModal()" class="w-full bg-morandi-primary text-white py-2 rounded-lg hover:bg-gray-600 transition">
+                關閉
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const motivationGroup = document.getElementById('motivationGroup');
+        const motivationError = document.getElementById('motivationError');
+        const contactError = document.getElementById('contactError');
+        const attendanceError = document.getElementById('attendanceError');
+        const phoneExt = document.getElementById('phoneExt');
+        const phoneMobile = document.getElementById('phoneMobile');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        // ★★★ 已更新為您的 Google Apps Script 網頁應用程式網址 ★★★
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwMCifENLdh6Q1bsNE3RnClQ-zn2RlKk9LXgTUdtf751rYwCaYzq4vle8WA2MWyatFVCg/exec'; 
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // 1. Motivation Validation
+            const motivationCheckboxes = form.querySelectorAll('input[name="motivation"]:checked');
+            if (motivationCheckboxes.length === 0) {
+                motivationError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                motivationError.classList.add('hidden');
+            }
+
+            // 2. Contact Validation
+            if (!phoneExt.value.trim() && !phoneMobile.value.trim()) {
+                contactError.classList.remove('hidden');
+                phoneExt.classList.add('border-red-300', 'bg-red-50');
+                phoneMobile.classList.add('border-red-300', 'bg-red-50');
+                isValid = false;
+            } else {
+                contactError.classList.add('hidden');
+                phoneExt.classList.remove('border-red-300', 'bg-red-50');
+                phoneMobile.classList.remove('border-red-300', 'bg-red-50');
+            }
+
+            // 3. Attendance Validation (Manual check because 'required' on hidden inputs can fail silently)
+            const attendanceConfirm = form.querySelector('input[name="attendanceConfirm"]');
+            if (!attendanceConfirm.checked) {
+                attendanceError.classList.remove('hidden');
+                attendanceConfirm.parentElement.classList.add('border-red-300', 'bg-red-50');
+                isValid = false;
+            } else {
+                attendanceError.classList.add('hidden');
+                attendanceConfirm.parentElement.classList.remove('border-red-300', 'bg-red-50');
+            }
+
+            if (isValid) {
+                // UI Loading State
+                submitBtn.disabled = true;
+                btnText.textContent = "傳送資料中...";
+                submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                btnSpinner.style.display = 'block';
+
+                // Construct Data Object
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                // Handle Motivation Array Logic
+                const motivationArray = [];
+                motivationCheckboxes.forEach(cb => {
+                    if (cb.value === '其他') {
+                        motivationArray.push('其他：' + (data.motivationOther || ''));
+                    } else {
+                        motivationArray.push(cb.value);
+                    }
+                });
+                data.finalMotivation = motivationArray.join('、');
+
+                // Handle Job Title Logic
+                if (data.jobTitle === '其他') {
+                    data.finalJobTitle = '其他：' + (data.jobTitleOther || '');
+                } else {
+                    data.finalJobTitle = data.jobTitle;
+                }
+                
+                // Handle Attendance Checkbox (Already checked validity above)
+                data.attendanceConfirm = attendanceConfirm.checked ? '是' : '否';
+
+                // Send to Google Apps Script
+                fetch(scriptURL, {
+                    method: 'POST',
+                    body: JSON.stringify(data),
+                    mode: 'no-cors' // Important for Google Apps Script
+                })
+                .then(response => {
+                    // Reset UI
+                    submitBtn.disabled = false;
+                    btnText.textContent = "提交報名";
+                    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    btnSpinner.style.display = 'none';
+                    
+                    // Show Success
+                    document.getElementById('successModal').classList.remove('hidden');
+                    form.reset();
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('傳送失敗，請稍後再試或是聯絡主辦單位。');
+                    
+                    // Reset UI
+                    submitBtn.disabled = false;
+                    btnText.textContent = "提交報名";
+                    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    btnSpinner.style.display = 'none';
+                });
+            }
+        });
+
+        // Clear errors on interaction
+        const motivations = form.querySelectorAll('input[name="motivation"]');
+        motivations.forEach(cb => {
+            cb.addEventListener('change', () => {
+                if(form.querySelectorAll('input[name="motivation"]:checked').length > 0) {
+                    motivationError.classList.add('hidden');
+                }
+            });
+        });
+
+        // Clear attendance error
+        const attendanceBox = form.querySelector('input[name="attendanceConfirm"]');
+        attendanceBox.addEventListener('change', () => {
+            if(attendanceBox.checked) {
+                attendanceError.classList.add('hidden');
+                attendanceBox.parentElement.classList.remove('border-red-300', 'bg-red-50');
+            }
+        });
+
+        [phoneExt, phoneMobile].forEach(input => {
+            input.addEventListener('input', () => {
+                if (phoneExt.value.trim() || phoneMobile.value.trim()) {
+                    contactError.classList.add('hidden');
+                    phoneExt.classList.remove('border-red-300', 'bg-red-50');
+                    phoneMobile.classList.remove('border-red-300', 'bg-red-50');
+                }
+            });
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
